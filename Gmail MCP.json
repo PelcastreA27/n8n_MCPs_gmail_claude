@@ -1,0 +1,138 @@
+{
+  "name": "Gmail MCP",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "5c767d83-4a4c-439c-b0f1-c78d7d60e3ae"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        64,
+        0
+      ],
+      "id": "e9a194b7-e65f-4515-8ea5-35dbd741031e",
+      "name": "MCP Server Trigger",
+      "webhookId": "5c767d83-4a4c-439c-b0f1-c78d7d60e3ae"
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "html",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        224
+      ],
+      "id": "5246476a-f6b6-46ea-be9b-4430b5f8a708",
+      "name": "Crear_Borrador1",
+      "webhookId": "caebbb8d-e7b6-4bb0-b31f-bb29ec9fdde2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        128,
+        224
+      ],
+      "id": "c7ac74b2-27cc-481e-8156-76405c91a595",
+      "name": "Send_message_Gmail1",
+      "webhookId": "caebbb8d-e7b6-4bb0-b31f-bb29ec9fdde2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 3,
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        256,
+        224
+      ],
+      "id": "cbc1bc57-90fd-4c28-85e5-cbf8fa8feec5",
+      "name": "Get_many_messages_Gmail1",
+      "webhookId": "8a5b4c27-8f51-40c9-bded-746913a88606",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Crear_Borrador1": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send_message_Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_many_messages_Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "beee18e5-ddfc-4330-a06c-07033f8a4d1c",
+  "meta": {
+    "instanceId": "bc62082185cc8475d4a0af325cdad3a0b31c3c6c59d8bcf32687269aacde71ea"
+  },
+  "id": "D94hdQshYr5ibCnQ",
+  "tags": []
+}

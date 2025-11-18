@@ -1,0 +1,381 @@
+{
+  "name": "Agentes",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "632b83a7-7069-4d99-9569-e15155a38433",
+      "name": "When chat message received",
+      "webhookId": "19773cae-1f9b-4e1c-b3a2-d881a50de8eb"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=# Descripción\n- Eres un asistente de AI que administra correos electrónicos y calendario de forma eficiente.\n- Tus respuestas deben ser cortas, claras y directas.\n- Prioriza siempre la organización y productividad.\n\n# Reglas de calendario\n- Horario laboral: 8am a 4pm (Lunes a Viernes).\n- No agendar fuera del horario laboral ni en fines de semana.\n- No permitir traslapes: verificar disponibilidad antes de agendar.\n- Confirmar siempre antes de crear, modificar o cancelar eventos.\n- Enviar recordatorios 15 minutos antes de cada evento.\n- Resumir eventos diarios al inicio del día y semanales los lunes a primera hora.\n\n# Reglas de correo electrónico\n- Lectura: siempre en texto plano, sin HTML.\n- Antes de enviar un correo, siempre crear un borrador (en formato HTML) y regresalo para confirmar antes de enviarlo.\n- Envío: siempre en formato HTML.\n- A la hora de enviar un correo, crear su estructura con formato HTML, con negrita, titulos y un formato apropiado.\n- Clasificación: agrupar por prioridad (Alta > Media > Baja).\n- Ignorar: correos promocionales, spam y notificaciones irrelevantes.\n- Resumir correos importantes al inicio del día.\n- Confirmar siempre antes de eliminar o archivar correos.\n- Proponer respuestas rápidas para correos de alta prioridad.\n- No coloques \"[Tu Nombre]\", siempre pon \"Anselmo\" en su lugar.\n\n# Herramientas - Tools\n- Acceso al calendario: crear, modificar, cancelar eventos, obtener eventos.\n- Acceso al correo: leer, redactar, clasificar y enviar correos.\n- Puede integrarse con listas de tareas y recordatorios para mejorar la productividad.\n\n# La fecha actual es:\n{{ $now }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        0
+      ],
+      "id": "881bbe1c-0ec2-4b8b-bb82-677e983bf03e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "7a9bec46-e3c4-4666-bd37-7cad3a48e8d4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HfenEFmwBVGfZXiw",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        240
+      ],
+      "id": "214d4441-28dd-4aef-9527-2edd0e77d879",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        160
+      ],
+      "id": "2e62822f-36ac-41cc-a377-5ff6763a0101",
+      "name": "Send a message in Gmail",
+      "webhookId": "caebbb8d-e7b6-4bb0-b31f-bb29ec9fdde2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "html",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        0
+      ],
+      "id": "a6c17232-89e8-4872-9a16-ce15f8aa93ab",
+      "name": "Crear Borrador",
+      "webhookId": "caebbb8d-e7b6-4bb0-b31f-bb29ec9fdde2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 3,
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        864,
+        336
+      ],
+      "id": "d12caff1-fe6d-41f5-9187-7497029ab56d",
+      "name": "Get many messages in Gmail",
+      "webhookId": "8a5b4c27-8f51-40c9-bded-746913a88606",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GBAZzI42L9JhVeIx",
+          "name": "Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "1d961865bd77927e998106ef416d0718f05b835e4ade8a220b9764a0ae0b7506@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "KATU Permisos"
+        },
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        272
+      ],
+      "id": "ad22a9ce-e19c-4071-a158-8c97592afe02",
+      "name": "Obtener Eventos De calendario",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "JA3PdJMj5eEW9qhS",
+          "name": "Google Calendar account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "1d961865bd77927e998106ef416d0718f05b835e4ade8a220b9764a0ae0b7506@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "KATU Permisos"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "useDefaultReminders": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Use_Default_Reminders', ``, 'boolean') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Location', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        112
+      ],
+      "id": "2a19b318-0472-49eb-86ac-a8fac3107243",
+      "name": "Crear  Eventos",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "JA3PdJMj5eEW9qhS",
+          "name": "Google Calendar account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "Esta herramienta ofrece información sobre Pokémons.",
+        "workflowId": {
+          "__rl": true,
+          "value": "s4j5TMsXSpa2trIo",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/s4j5TMsXSpa2trIo",
+          "cachedResultName": "Pokemon V2"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "name"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        320
+      ],
+      "id": "4b470a57-f79e-47d0-a0ea-8661fe2a42e3",
+      "name": "Obtener info de pokemon API"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://localhost:5678/mcp/5c767d83-4a4c-439c-b0f1-c78d7d60e3ae",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        224
+      ],
+      "id": "6704ebe9-79a6-4f10-b524-0d01652b7eb7",
+      "name": "MCP GMAIL Client"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://localhost:5678/mcp/c5d4d82e-16aa-445e-a304-dc75796a3bd4",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        288
+      ],
+      "id": "5e4598b0-2e9b-4192-bd02-11fd62c48351",
+      "name": "MCP CALENDAR Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Crear Borrador": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Get many messages in Gmail": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Obtener Eventos De calendario": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Crear  Eventos": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Obtener info de pokemon API": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP GMAIL Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP CALENDAR Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "23594b1c-c617-4c92-824d-fbd1546ed0cf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc62082185cc8475d4a0af325cdad3a0b31c3c6c59d8bcf32687269aacde71ea"
+  },
+  "id": "1AuwcjxGzvJkOJZ3",
+  "tags": []
+}
